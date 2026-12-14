@@ -24,6 +24,42 @@ body::after {
 }
 @media print { body::after { display: none; } }
 
+
+/* ── Padrão de símbolos da contabilidade (caduceu, %, calculadora, gráfico) nos cabeçalhos ── */
+.hero, .bol-hero { position: relative; isolation: isolate; }
+.hero::after, .bol-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("simbolos/padrao.svg") 0 0 / 260px 260px repeat;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 0;
+}
+.bol-hero > * { position: relative; z-index: 1; }
+
+/* ── Rótulos de seção com o caduceu ── */
+.secao-titulo::before {
+  content: '' !important;
+  width: 18px !important; height: 18px !important;
+  flex: 0 0 18px;
+  background: url("simbolos/caduceu.svg") center / contain no-repeat !important;
+  opacity: 0.95 !important;
+}
+
+/* ── Faixa de símbolos no topo do rodapé ── */
+footer::before {
+  content: '';
+  display: block;
+  max-width: 300px; height: 30px;
+  margin: 0 auto 26px;
+  background:
+    url("simbolos/caduceu.svg") 0 50% / 30px 30px no-repeat,
+    url("simbolos/livro-razao.svg") 33.3% 50% / 30px 30px no-repeat,
+    url("simbolos/calculadora.svg") 66.6% 50% / 30px 30px no-repeat,
+    url("simbolos/grafico.svg") 100% 50% / 30px 30px no-repeat;
+  opacity: 0.6;
+}
+
 /* ── Emblema que substitui a foto no topo da página inicial ── */
 .hero-emblema {
   position: relative; z-index: 2;
